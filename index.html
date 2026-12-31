@@ -1,9 +1,8 @@
-<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DropVibez 3D Océano | Compra por WhatsApp</title>
+  <title> 3D Agua Viva | 2027</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -43,15 +42,10 @@
       100% { transform: translateY(-110vh) translateX(-12px) scale(1.08); opacity: 0; }
     }
 
-    .fish-swim-right {
-      animation: swimRight 24s linear infinite;
-    }
-    .fish-swim-left {
-      animation: swimLeft 29s linear infinite;
-    }
-    .fish-bob {
-      animation: bobSoft 3.6s ease-in-out infinite;
-    }
+    .fish-swim-right { animation: swimRight 24s linear infinite; }
+    .fish-swim-left { animation: swimLeft 29s linear infinite; }
+    .turtle-swim { animation: turtleDrift 38s linear infinite; }
+    .fish-bob { animation: bobSoft 3.6s ease-in-out infinite; }
 
     @keyframes swimRight {
       0% { transform: translateX(-18vw); }
@@ -60,6 +54,11 @@
     @keyframes swimLeft {
       0% { transform: translateX(118vw) scaleX(-1); }
       100% { transform: translateX(-18vw) scaleX(-1); }
+    }
+    @keyframes turtleDrift {
+      0% { transform: translateX(-22vw) translateY(0px); }
+      50% { transform: translateX(50vw) translateY(-18px); }
+      100% { transform: translateX(122vw) translateY(0px); }
     }
     @keyframes bobSoft {
       0%, 100% { transform: translateY(0px); }
@@ -79,13 +78,24 @@
     .zoom-wrap:hover .zoom-lens {
       transform: scale(1.65);
     }
+    .interactive-3d-img {
+      transform-style: preserve-3d;
+      transition: transform 0.08s ease-out, filter 0.2s ease;
+      will-change: transform;
+    }
+    .snail-cart-btn {
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .snail-cart-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      filter: brightness(1.04);
+    }
   </style>
 </head>
 <body class="text-slate-900 min-h-screen flex flex-col relative">
 
-  <!-- Fondo marino de dibujos animados tiernos -->
+  <!-- Fondo marino animado con más animales -->
   <div class="ocean-bg" aria-hidden="true">
-    <!-- Burbujas -->
     <div class="bubble w-3 h-3 left-[8%]" style="animation-duration: 9s; animation-delay: 0s;"></div>
     <div class="bubble w-5 h-5 left-[21%]" style="animation-duration: 12s; animation-delay: 2s;"></div>
     <div class="bubble w-2.5 h-2.5 left-[37%]" style="animation-duration: 8.5s; animation-delay: 4s;"></div>
@@ -93,8 +103,21 @@
     <div class="bubble w-4 h-4 left-[71%]" style="animation-duration: 10.5s; animation-delay: 3s;"></div>
     <div class="bubble w-3.5 h-3.5 left-[88%]" style="animation-duration: 11.5s; animation-delay: 5s;"></div>
 
-    <!-- Pez payaso tierno nadando a la derecha -->
-    <div class="fish-swim-right absolute top-[18%] left-0 opacity-85">
+    <!-- Tortuga marina -->
+    <div class="turtle-swim absolute top-[12%] left-0 opacity-85">
+      <svg class="fish-bob w-24 h-16 drop-shadow" viewBox="0 0 140 90" fill="none">
+        <ellipse cx="72" cy="48" rx="34" ry="22" fill="#2dd4bf" stroke="#fff" stroke-width="3"/>
+        <path d="M52 44C62 32 82 32 92 44" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="114" cy="47" r="12" fill="#5eead4" stroke="#fff" stroke-width="3"/>
+        <circle cx="118" cy="44" r="2.4" fill="#0f172a"/>
+        <path d="M48 62L30 76L42 78L58 66Z" fill="#14b8a6" stroke="#fff" stroke-width="2.5"/>
+        <path d="M90 62L104 75L92 78L80 66Z" fill="#14b8a6" stroke="#fff" stroke-width="2.5"/>
+        <path d="M38 48L24 52L38 56Z" fill="#14b8a6"/>
+      </svg>
+    </div>
+
+    <!-- Pez payaso -->
+    <div class="fish-swim-right absolute top-[26%] left-0 opacity-85">
       <svg class="fish-bob w-20 h-14 drop-shadow" viewBox="0 0 120 80" fill="none">
         <path d="M92 40L116 20V60L92 40Z" fill="#fb923c" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
         <ellipse cx="56" cy="40" rx="40" ry="26" fill="#ff7a1a" stroke="#fff" stroke-width="3"/>
@@ -102,22 +125,30 @@
         <path d="M72 20C78 32 78 48 72 60" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
         <circle cx="30" cy="35" r="5" fill="#0f172a"/>
         <circle cx="28.5" cy="33.5" r="1.8" fill="#ffffff"/>
-        <circle cx="37" cy="45" r="4" fill="#fda4af" opacity="0.7"/>
       </svg>
     </div>
 
-    <!-- Pez amarillo tierno nadando a la izquierda -->
+    <!-- Pez amarillo -->
     <div class="fish-swim-left absolute top-[46%] left-0 opacity-80">
       <svg class="fish-bob w-16 h-12 drop-shadow" viewBox="0 0 120 80" fill="none">
         <path d="M94 40L115 24V56L94 40Z" fill="#fde047" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
         <ellipse cx="58" cy="40" rx="38" ry="25" fill="#facc15" stroke="#fff" stroke-width="3"/>
         <circle cx="30" cy="36" r="5" fill="#0f172a"/>
         <circle cx="28.5" cy="34.5" r="1.8" fill="#ffffff"/>
-        <circle cx="39" cy="46" r="4" fill="#fb7185" opacity="0.55"/>
       </svg>
     </div>
 
-    <!-- Medusita / pulpo pastel flotando -->
+    <!-- Pez azul neón -->
+    <div class="fish-swim-right absolute top-[62%] left-0 opacity-75" style="animation-duration: 33s; animation-delay: -10s;">
+      <svg class="fish-bob w-14 h-10 drop-shadow" viewBox="0 0 120 80" fill="none">
+        <path d="M94 40L116 25V55L94 40Z" fill="#38bdf8" stroke="#fff" stroke-width="3"/>
+        <ellipse cx="58" cy="40" rx="36" ry="22" fill="#2563eb" stroke="#fff" stroke-width="3"/>
+        <circle cx="31" cy="37" r="4.5" fill="#fff"/>
+        <circle cx="30" cy="37" r="2.2" fill="#0f172a"/>
+      </svg>
+    </div>
+
+    <!-- Medusita -->
     <div class="fish-bob absolute top-[28%] right-[8%] opacity-75 hidden sm:block">
       <svg class="w-16 h-20 drop-shadow" viewBox="0 0 90 110" fill="none">
         <path d="M15 48C15 24 75 24 75 48H15Z" fill="#f9a8d4" stroke="#fff" stroke-width="3"/>
@@ -129,41 +160,56 @@
       </svg>
     </div>
 
-    <!-- Corales y algas tiernas en la base -->
+    <!-- Corales, algas y caracoles en la base -->
     <svg class="absolute bottom-0 left-0 w-full h-36 sm:h-44" viewBox="0 0 1440 220" preserveAspectRatio="none">
       <path d="M0,120 C240,60 460,180 720,125 C980,70 1200,175 1440,115 L1440,220 L0,220 Z" fill="#0284c7" opacity="0.55"/>
       <path d="M0,155 C320,110 560,205 880,150 C1150,105 1300,180 1440,150 L1440,220 L0,220 Z" fill="#0369a1" opacity="0.7"/>
-      <!-- Algas verdes -->
       <path d="M70,220 Q45,155 78,110 Q105,155 86,220 Z" fill="#34d399"/>
       <path d="M120,220 Q145,165 112,125 Q90,165 104,220 Z" fill="#10b981"/>
       <path d="M1320,220 Q1295,160 1328,115 Q1355,160 1336,220 Z" fill="#34d399"/>
-      <!-- Coral rosado y naranja -->
       <circle cx="215" cy="195" r="24" fill="#fb7185"/>
       <circle cx="242" cy="186" r="18" fill="#fda4af"/>
       <circle cx="1210" cy="198" r="26" fill="#fb923c"/>
       <circle cx="1182" cy="204" r="18" fill="#fdba74"/>
+      <!-- Caracol decorativo en la arena -->
+      <g transform="translate(360,176)">
+        <ellipse cx="26" cy="24" rx="26" ry="9" fill="#fde68a"/>
+        <circle cx="20" cy="15" r="14" fill="#f59e0b" stroke="#fff7ed" stroke-width="2.5"/>
+        <circle cx="20" cy="15" r="6" fill="#fef3c7"/>
+      </g>
+      <g transform="translate(1030,178)">
+        <ellipse cx="24" cy="22" rx="24" ry="8" fill="#fbcfe8"/>
+        <circle cx="18" cy="14" r="13" fill="#ec4899" stroke="#fdf2f8" stroke-width="2.5"/>
+        <circle cx="18" cy="14" r="5" fill="#fce7f3"/>
+      </g>
     </svg>
   </div>
 
-  <!-- Navbar -->
+  <!-- Navbar con Carrito en forma de caracol -->
   <header class="sticky top-0 z-30 bg-white/80 backdrop-blur-xl border-b border-sky-200/80">
-    <div class="max-w-7xl mx-auto px-4 py-3.5 flex items-center justify-between gap-4">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
       <div class="flex items-center gap-3">
         <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-sky-500 via-teal-400 to-amber-300 text-white flex items-center justify-center shadow-lg shadow-sky-500/25 rotate-[-4deg]">
           <i class="fa-solid fa-fish-fins text-lg"></i>
         </div>
         <div>
           <h1 class="font-extrabold text-lg tracking-tight leading-none">
-            Drop<span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-600 to-coral-500">Aqua3D</span>
+            Drop<span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-600 to-orange-500">Aqua3D</span>
           </h1>
           <p class="text-[11px] text-sky-800/80 font-semibold">Vida Marina • 3D • WhatsApp al toque</p>
         </div>
       </div>
 
-      <button onclick="toggleCart(true)" class="relative flex items-center gap-2.5 bg-gradient-to-r from-sky-600 via-cyan-500 to-teal-500 hover:brightness-105 text-white px-4 py-2.5 rounded-2xl font-bold text-sm shadow-lg shadow-sky-500/25 transition">
-        <i class="fa-solid fa-bag-shopping text-amber-200"></i>
-        <span class="hidden sm:inline">Mi Pedido</span>
-        <span id="cartCount" class="bg-amber-300 text-slate-950 text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+      <button onclick="toggleCart(true)" class="snail-cart-btn relative flex items-center gap-2 px-2 py-1 rounded-2xl" title="Mi Pedido">
+        <svg class="w-36 h-12 drop-shadow-md" viewBox="0 0 210 74" fill="none">
+          <path d="M16 56C44 64 148 64 184 56C195 53 202 45 198 38C194 33 184 36 178 41C162 52 38 52 16 56Z" fill="#fde68a" stroke="#d97706" stroke-width="2.5"/>
+          <path d="M184 39L192 25M191 39L201 28" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="189" cy="43" r="2.2" fill="#0f172a"/>
+          <circle cx="96" cy="36" r="27" fill="#fb923c" stroke="#fff" stroke-width="3"/>
+          <path d="M96 15C108 15 117 24 117 36C117 48 108 56 96 56C86 56 79 49 79 40C79 33 85 28 92 28C98 28 102 32 102 37" stroke="#fef3c7" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <span class="pointer-events-none absolute left-[42px] top-[10px] text-[11px] font-extrabold text-white tracking-tight">MI PEDIDO</span>
+        <span id="cartCount" class="pointer-events-none absolute right-[24px] top-[6px] bg-rose-500 text-white text-[11px] font-extrabold min-w-[22px] h-[22px] px-1.5 rounded-full flex items-center justify-center border-2 border-white shadow">0</span>
       </button>
     </div>
   </header>
@@ -187,7 +233,7 @@
   </section>
 
   <!-- Catálogo -->
-  <main class="relative z-10 max-w-7xl mx-auto w-full px-4 pb-24 flex-1">
+  <main class="relative z-10 max-w-7xl mx-auto w-full px-4 pb-28 flex-1">
     <div id="catalogGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
       <div class="col-span-full text-center py-16 text-sky-900">
         <i class="fa-solid fa-circle-notch fa-spin text-3xl text-sky-600 mb-3"></i>
@@ -195,6 +241,61 @@
       </div>
     </div>
   </main>
+
+  <!-- Personaje interactivo -->
+  <div class="fixed bottom-4 left-4 z-30 flex flex-col items-start gap-2">
+    <div id="mascotBubble" class="hidden max-w-[220px] bg-white/95 backdrop-blur border border-sky-200 rounded-2xl px-3.5 py-2.5 text-xs font-bold text-sky-950 shadow-xl">
+      ¡Hola! Toca un producto para verlo en 3D o abre tu caracol de pedidos.
+    </div>
+    <button onclick="interactMascot()" class="fish-bob group relative w-16 h-16 rounded-full bg-gradient-to-tr from-pink-400 via-fuchsia-400 to-sky-400 p-1 shadow-xl border-2 border-white" title="Mascota marina">
+      <svg class="w-full h-full" viewBox="0 0 80 80" fill="none">
+        <circle cx="40" cy="42" r="24" fill="#fbcfe8" stroke="#fff" stroke-width="2.5"/>
+        <circle cx="31" cy="38" r="4" fill="#0f172a"/>
+        <circle cx="49" cy="38" r="4" fill="#0f172a"/>
+        <circle cx="29.8" cy="36.8" r="1.4" fill="#fff"/>
+        <circle cx="47.8" cy="36.8" r="1.4" fill="#fff"/>
+        <path d="M34 49C37 54 43 54 46 49" stroke="#be185d" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M24 60L20 72M34 64L33 74M46 64L47 74M56 60L60 72" stroke="#f472b6" stroke-width="3.2" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mini-reproductor flotante de YouTube (no estorba + pantalla grande) -->
+  <div id="ytMiniWidget" class="fixed bottom-4 right-4 z-30 w-56 sm:w-64 rounded-2xl bg-slate-950/95 border border-sky-300/50 shadow-2xl overflow-hidden">
+    <div class="px-3 py-1.5 bg-gradient-to-r from-sky-600 to-teal-500 flex items-center justify-between text-white text-[11px] font-bold">
+      <span class="truncate"><i class="fa-brands fa-youtube mr-1"></i> Video en vivo</span>
+      <div class="flex items-center gap-1.5">
+        <button onclick="openYtFullscreen()" class="hover:text-amber-200" title="Pantalla grande">
+          <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+        </button>
+        <button onclick="toggleYtMini()" class="hover:text-amber-200" title="Minimizar">
+          <i class="fa-solid fa-minus"></i>
+        </button>
+      </div>
+    </div>
+    <div id="ytMiniBody" class="aspect-video bg-black">
+      <iframe id="ytMiniFrame" class="w-full h-full border-0" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <button id="ytRestoreBtn" onclick="toggleYtMini()" class="hidden fixed bottom-4 right-4 z-30 px-3.5 py-2.5 rounded-2xl bg-slate-950 text-white border border-sky-300/60 shadow-xl text-xs font-extrabold items-center gap-2">
+    <i class="fa-brands fa-youtube text-rose-500 text-base"></i> Ver video
+  </button>
+
+  <!-- Modal YouTube Pantalla Grande -->
+  <div id="ytModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
+    <div class="w-full max-w-4xl bg-slate-950 border border-sky-400/30 rounded-3xl overflow-hidden shadow-2xl">
+      <div class="px-5 py-3.5 bg-slate-900 flex items-center justify-between text-white">
+        <span class="font-extrabold text-sm"><i class="fa-brands fa-youtube text-rose-500 mr-2"></i>Video en Pantalla Grande</span>
+        <button onclick="closeYtFullscreen()" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="aspect-video bg-black">
+        <iframe id="ytModalFrame" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
 
   <!-- Modal Vista Rápida 3D + Zoom -->
   <div id="viewerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md">
@@ -213,18 +314,20 @@
           <img id="modalImg" src="" alt="" class="zoom-lens max-h-[380px] object-contain rounded-2xl">
         </div>
 
-        <div id="threeDStage" class="hidden w-full h-full flex-1 flex-col">
+        <div id="threeDStage" class="hidden w-full h-full flex-1 flex-col items-center justify-center p-4 select-none">
           <model-viewer id="modalModelViewer"
             camera-controls
             auto-rotate
             shadow-intensity="1"
             environment-image="neutral"
-            class="w-full h-full min-h-[380px] hidden">
+            class="w-full h-full min-h-[360px] hidden">
           </model-viewer>
-          <div id="fallback3dNotice" class="hidden flex-1 flex-col items-center justify-center p-6 text-center text-slate-600">
-            <p class="text-sm font-extrabold text-slate-900 mb-1">Giro 3D interactivo de foto</p>
-            <p class="text-xs max-w-sm text-slate-500">Si agregas un enlace .glb en la descripción del producto, cargará el modelo 3D real. Mientras tanto, gira el ángulo:</p>
-            <input id="angleSlider" type="range" min="-35" max="35" value="0" oninput="rotarSimulado(this.value)" class="w-60 mt-4 accent-sky-600">
+          <div id="fallback3dBox" class="w-full flex flex-col items-center justify-center">
+            <img id="modal3dImg" src="" alt="" class="interactive-3d-img max-h-[310px] object-contain rounded-2xl cursor-grab active:cursor-grabbing drop-shadow-2xl">
+            <p class="text-[11px] font-bold text-sky-800 mt-3">Arrastra la imagen en 360° para girar su relieve</p>
+            <button type="button" onclick="reset3dRotation()" class="mt-2 px-3 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-bold hover:bg-sky-200">
+              Centrar vista 3D
+            </button>
           </div>
         </div>
       </div>
@@ -242,14 +345,10 @@
 
         <p id="modalDesc" class="text-sm text-slate-500 mt-3 leading-relaxed"></p>
 
-        <div class="mt-4">
-          <label class="block text-xs font-extrabold uppercase text-slate-500 mb-1.5">Talla / Variante</label>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="selectVariant(this, 'Estándar')" class="var-chip px-3 py-1.5 rounded-xl text-xs font-extrabold bg-sky-600 text-white">Estándar</button>
-            <button type="button" onclick="selectVariant(this, 'S')" class="var-chip px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">S</button>
-            <button type="button" onclick="selectVariant(this, 'M')" class="var-chip px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">M</button>
-            <button type="button" onclick="selectVariant(this, 'L')" class="var-chip px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">L</button>
-          </div>
+        <!-- Solo se muestra si el producto publicó variantes/tallas en su descripción -->
+        <div id="variantSection" class="mt-4 hidden">
+          <label class="block text-xs font-extrabold uppercase text-slate-500 mb-1.5">Variante publicada</label>
+          <div id="variantChips" class="flex flex-wrap gap-2"></div>
         </div>
 
         <div class="mt-auto pt-6 border-t border-slate-100 flex items-center justify-between gap-4">
@@ -270,8 +369,8 @@
   <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
     <div class="p-5 border-b border-sky-100 flex items-center justify-between bg-gradient-to-r from-sky-50 to-teal-50">
       <div class="flex items-center gap-2.5">
-        <i class="fa-solid fa-bag-shopping text-sky-600 text-lg"></i>
-        <h3 class="font-extrabold text-lg">Tu Carrito</h3>
+        <i class="fa-solid fa-shell text-amber-500 text-lg"></i>
+        <h3 class="font-extrabold text-lg">Mi Pedido</h3>
       </div>
       <button onclick="toggleCart(false)" class="w-9 h-9 rounded-full hover:bg-white flex items-center justify-center text-slate-500">
         <i class="fa-solid fa-xmark text-lg"></i>
@@ -300,13 +399,15 @@
   </aside>
 
   <!-- Toast -->
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-gradient-to-r from-sky-600 to-teal-500 text-white px-5 py-3 rounded-2xl text-xs font-extrabold shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300 z-50 flex items-center gap-2">
-    <i class="fa-solid fa-check-circle text-amber-200"></i> Agregado al carrito
+  <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 bg-gradient-to-r from-sky-600 to-teal-500 text-white px-5 py-3 rounded-2xl text-xs font-extrabold shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300 z-50 flex items-center gap-2">
+    <i class="fa-solid fa-check-circle text-amber-200"></i> Agregado al pedido
   </div>
 
   <script>
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxdGOS6fichFhs9mT6qYuxBQ6YMspS3qoHwMjQZoUqCjaH_fyouU10xjAgsfcl-BRTq/exec';
     const WHATSAPP_NUMBER = '51989951195';
+    // Cambia este enlace cuando quieras actualizar el video flotante:
+    const YOUTUBE_VIDEO_URL = 'https://www.youtube.com/watch?v=PVlBpSjG_uE';
 
     const BADGE_PALETTES = [
       'bg-gradient-to-r from-orange-400 to-rose-500 text-white',
@@ -318,8 +419,55 @@
     let todosProductos = [];
     let categoriaActiva = 'Todos';
     let tiltEnabled = true;
-    let selectedVariant = 'Estándar';
+    let selectedVariant = '';
     let carrito = JSON.parse(localStorage.getItem('mi_tienda_carrito')) || [];
+
+    function extractYoutubeId(url = '') {
+      const m = url.match(/(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{6,})/);
+      return m ? m[1] : '';
+    }
+
+    function initYoutubePlayer() {
+      const id = extractYoutubeId(YOUTUBE_VIDEO_URL);
+      if (!id) return;
+      const embedUrl = `https://www.youtube.com/embed/${id}?rel=0&modestbranding=1`;
+      document.getElementById('ytMiniFrame').src = embedUrl;
+      document.getElementById('ytModalFrame').src = embedUrl;
+    }
+
+    function toggleYtMini() {
+      const widget = document.getElementById('ytMiniWidget');
+      const btn = document.getElementById('ytRestoreBtn');
+      const hidden = widget.classList.toggle('hidden');
+      btn.classList.toggle('hidden', !hidden);
+      btn.classList.toggle('flex', hidden);
+    }
+
+    function openYtFullscreen() {
+      const modal = document.getElementById('ytModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeYtFullscreen() {
+      const modal = document.getElementById('ytModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    const mascotPhrases = [
+      '¡Hola! Toca cualquier drop para girarlo en 3D.',
+      '¿Listo para pedir? Tu caracol guarda todo tu pedido.',
+      'Puedes ver el video en pantalla grande desde la esquina.'
+    ];
+    let mascotIdx = 0;
+
+    function interactMascot() {
+      const bubble = document.getElementById('mascotBubble');
+      bubble.textContent = mascotPhrases[mascotIdx % mascotPhrases.length];
+      mascotIdx++;
+      bubble.classList.remove('hidden');
+    }
 
     async function cargarCatalogo() {
       const grid = document.getElementById('catalogGrid');
@@ -363,6 +511,12 @@
       return match ? match[0] : '';
     }
 
+    function extractPublishedVariants(desc = '') {
+      const match = desc.match(/(?:tallas?|variantes?)\s*:\s*([^\n.]+)/i);
+      if (!match) return [];
+      return match[1].split(',').map(s => s.trim()).filter(Boolean);
+    }
+
     function renderizarProductos() {
       const grid = document.getElementById('catalogGrid');
       const q = document.getElementById('searchInput').value.toLowerCase();
@@ -402,7 +556,7 @@
 
               <div class="mt-auto pt-4 flex items-center justify-between gap-2">
                 <span class="text-base sm:text-lg font-extrabold text-emerald-600">S/ ${Number(p.precio).toFixed(2)}</span>
-                <button onclick="agregarAlCarrito('${p.id}', 'Estándar')"
+                <button onclick="agregarAlCarrito('${p.id}', '')"
                   class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-600 to-teal-500 hover:brightness-110 text-white flex items-center justify-center transition shadow-md shadow-sky-500/20">
                   <i class="fa-solid fa-plus"></i>
                 </button>
@@ -427,34 +581,42 @@
     function openViewerModal(id) {
       const p = todosProductos.find(item => String(item.id) === String(id));
       if (!p) return;
-      selectedVariant = 'Estándar';
 
-      document.querySelectorAll('.var-chip').forEach((btn, i) => {
-        btn.className = i === 0
-          ? 'var-chip px-3 py-1.5 rounded-xl text-xs font-extrabold bg-sky-600 text-white'
-          : 'var-chip px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700';
-      });
+      const variants = extractPublishedVariants(p.descripcion || '');
+      const varSection = document.getElementById('variantSection');
+      const varChips = document.getElementById('variantChips');
+
+      if (variants.length > 0) {
+        selectedVariant = variants[0];
+        varSection.classList.remove('hidden');
+        varChips.innerHTML = variants.map((v, i) => `
+          <button type="button" onclick="selectVariant(this, '${v.replace(/'/g, "\\'")}')"
+            class="var-chip px-3 py-1.5 rounded-xl text-xs font-extrabold ${i === 0 ? 'bg-sky-600 text-white' : 'bg-slate-100 text-slate-700'}">${v}</button>
+        `).join('');
+      } else {
+        selectedVariant = '';
+        varSection.classList.add('hidden');
+        varChips.innerHTML = '';
+      }
 
       document.getElementById('modalCat').textContent = p.categoria || 'General';
       document.getElementById('modalTitle').textContent = p.nombre;
       document.getElementById('modalDesc').textContent = p.descripcion || 'Producto disponible para pedido inmediato.';
       document.getElementById('modalPrice').textContent = `S/ ${Number(p.precio).toFixed(2)}`;
       document.getElementById('modalImg').src = p.url;
+      document.getElementById('modal3dImg').src = p.url;
+      reset3dRotation();
 
       const glbUrl = extractGlbUrl(p.descripcion || '');
       const mv = document.getElementById('modalModelViewer');
-      const fallback = document.getElementById('fallback3dNotice');
+      const fallbackBox = document.getElementById('fallback3dBox');
       if (glbUrl) {
         mv.src = glbUrl;
         mv.classList.remove('hidden');
-        fallback.classList.add('hidden');
-        fallback.classList.remove('flex');
+        fallbackBox.classList.add('hidden');
       } else {
         mv.classList.add('hidden');
-        fallback.classList.remove('hidden');
-        fallback.classList.add('flex');
-        document.getElementById('angleSlider').value = 0;
-        rotarSimulado(0);
+        fallbackBox.classList.remove('hidden');
       }
 
       document.getElementById('modalAddBtn').onclick = () => {
@@ -493,9 +655,34 @@
       }
     }
 
-    function rotarSimulado(deg) {
-      const img = document.getElementById('modalImg');
-      img.style.transform = `perspective(700px) rotateY(${deg}deg) scale(1.05)`;
+    // Giro 3D interactivo por arrastre
+    let dragging3d = false, startX = 0, startY = 0, rotX = 0, rotY = 0;
+    const img3d = document.getElementById('modal3dImg');
+
+    img3d.addEventListener('pointerdown', (e) => {
+      dragging3d = true;
+      startX = e.clientX;
+      startY = e.clientY;
+      img3d.setPointerCapture(e.pointerId);
+    });
+    img3d.addEventListener('pointermove', (e) => {
+      if (!dragging3d) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      const nextY = Math.max(-45, Math.min(45, rotY + dx * 0.35));
+      const nextX = Math.max(-25, Math.min(25, rotX - dy * 0.25));
+      img3d.style.transform = `perspective(750px) rotateX(${nextX}deg) rotateY(${nextY}deg) scale(1.06)`;
+    });
+    img3d.addEventListener('pointerup', (e) => {
+      if (!dragging3d) return;
+      dragging3d = false;
+      rotY = Math.max(-45, Math.min(45, rotY + (e.clientX - startX) * 0.35));
+      rotX = Math.max(-25, Math.min(25, rotX - (e.clientY - startY) * 0.25));
+    });
+
+    function reset3dRotation() {
+      rotX = 0; rotY = 0;
+      img3d.style.transform = 'perspective(750px) rotateX(0deg) rotateY(0deg) scale(1)';
     }
 
     function selectVariant(btn, variant) {
@@ -506,11 +693,11 @@
       btn.className = 'var-chip px-3 py-1.5 rounded-xl text-xs font-extrabold bg-sky-600 text-white';
     }
 
-    function agregarAlCarrito(id, variante = 'Estándar') {
+    function agregarAlCarrito(id, variante = '') {
       const prod = todosProductos.find(p => String(p.id) === String(id));
       if (!prod) return;
 
-      const key = `${prod.id}__${variante}`;
+      const key = `${prod.id}__${variante || 'base'}`;
       const existente = carrito.find(item => item.key === key);
       if (existente) {
         existente.cantidad++;
@@ -548,7 +735,7 @@
         container.innerHTML = `
           <div class="text-center py-16 text-slate-400">
             <i class="fa-solid fa-basket-shopping text-4xl mb-3 opacity-40"></i>
-            <p class="text-sm font-medium">Tu carrito está vacío</p>
+            <p class="text-sm font-medium">Tu pedido está vacío</p>
           </div>`;
         return;
       }
@@ -563,7 +750,7 @@
           </div>
           <div class="flex-1 min-w-0">
             <h4 class="font-bold text-xs truncate">${item.nombre}</h4>
-            <p class="text-[11px] text-sky-700 font-semibold">Variante: ${item.variante || 'Estándar'}</p>
+            ${item.variante ? `<p class="text-[11px] text-sky-700 font-semibold">Variante: ${item.variante}</p>` : ''}
             <p class="text-emerald-600 font-extrabold text-sm">S/ ${(Number(item.precio) * item.cantidad).toFixed(2)}</p>
             <div class="flex items-center gap-2 mt-2">
               <button onclick="cambiarCantidad('${item.key}', -1)" class="w-6 h-6 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-xs font-bold hover:bg-slate-100">-</button>
@@ -595,7 +782,7 @@
 
     function enviarPedidoWhatsApp() {
       if (carrito.length === 0) {
-        alert('Agrega al menos un producto a tu carrito.');
+        alert('Agrega al menos un producto a tu pedido.');
         return;
       }
 
@@ -607,7 +794,8 @@
       carrito.forEach(item => {
         const sub = Number(item.precio) * item.cantidad;
         total += sub;
-        mensaje += `▪️ ${item.cantidad}x ${item.nombre} (${item.variante || 'Estándar'}) — *S/ ${sub.toFixed(2)}*\n`;
+        const varTxt = item.variante ? ` (${item.variante})` : '';
+        mensaje += `▪️ ${item.cantidad}x ${item.nombre}${varTxt} — *S/ ${sub.toFixed(2)}*\n`;
       });
 
       mensaje += `\n💰 *TOTAL: S/ ${total.toFixed(2)}*\n\nQuedo atento a su confirmación. ¡Gracias!`;
@@ -616,6 +804,7 @@
       window.open(url, '_blank');
     }
 
+    initYoutubePlayer();
     actualizarCarritoUI();
     cargarCatalogo();
   </script>
